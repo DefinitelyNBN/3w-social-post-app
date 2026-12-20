@@ -5,16 +5,32 @@ import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
 
 /**
- * Small app shell: the top bar stays mounted and the routes swap underneath it.
+ * App shell: Feed renders its own NavBar (to display live points and leaderboard
+ * trigger), while Login and Signup share the minimal top bar.
  */
 export default function App() {
   return (
     <div className="app-shell">
-      <NavBar />
       <Routes>
         <Route path="/" element={<Feed />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
+        <Route
+          path="/login"
+          element={
+            <>
+              <NavBar />
+              <Login />
+            </>
+          }
+        />
+        <Route
+          path="/signup"
+          element={
+            <>
+              <NavBar />
+              <Signup />
+            </>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
